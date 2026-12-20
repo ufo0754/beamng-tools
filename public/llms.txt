@@ -1,0 +1,22 @@
+# BeamNG Tools
+
+> Unofficial fan-made companion tool & database for BeamNG.drive (Steam App 284160). Not affiliated with or endorsed by BeamNG GmbH. Covers FPS optimization, safe AI traffic limits, Vulkan vs DirectX 11 renderer selection, exact transmission gear ratio speed math, curated Career Mode & lore-friendly mods, steering wheel FFB tuning, and crash/cache troubleshooting.
+
+## Tools and guides
+
+- [BeamNG FPS & Safe AI Traffic Calculator](https://www.beamngtools.com/): Interactive hardware estimator calculating safe AI traffic counts (Full vs Simplified vehicles), Vulkan vs DirectX 11 recommendation, Shadow/Dynamic Reflections/Mesh presets, and CPU/RAM/VRAM bottleneck warnings per map.
+- [BeamNG Transmission & Gear Ratio Speed Calculator](https://www.beamngtools.com/gear-ratio-calculator): Exact physics calculator computing max speed per gear in mph and km/h from tire diameter, final drive, 1st-6th gear ratios, and redline RPM, with Drift, Drag, Rally, and Highway presets.
+- [BeamNG FPS Boost & Graphics Settings Guide](https://www.beamngtools.com/fps-settings): Complete breakdown of Dynamic Reflections, Shadow Quality, Mesh Quality, Anti-Aliasing, and West Coast USA / Italy single-core draw-call bottleneck fixes.
+- [Vulkan vs DirectX 11 Guide](https://www.beamngtools.com/vulkan-vs-dx11): When to run the Vulkan renderer vs DirectX 11, GPU VRAM requirements, stuttering fixes, and Safe Mode diagnostics.
+- [Curated Career Mode & Graphics Mod Directory](https://www.beamngtools.com/career-mods): Searchable directory of essential BeamNG.drive mods including RLS Career Overhaul, Agent's Simplified Traffic, CK Dynamic Skybox, Zeit's Graphics Settings Utils, and flagship lore-friendly vehicles.
+- [Best Lore-Friendly & Vanilla-Quality Car Mods](https://www.beamngtools.com/best-vehicles): Deep dive into top vanilla-quality vehicle packs including Gavril Vertex NA2, Procyon Centauri, Hirochi CCF, and KLJP Expansion Pack.
+- [Steering Wheel Force Feedback (FFB) Settings Guide](https://www.beamngtools.com/ffb-wheel-settings): Verified Force Feedback tuning presets for Logitech G29/G923, Thrustmaster T300, Moza R5/R9, and Fanatec CSL DD with clipping and smoothing advice.
+- [Crash, Deep Clear Cache & Mod Conflict Fix Guide](https://www.beamngtools.com/crash-cache-fix): Step-by-step recovery for BeamNG.drive crashes, corrupt user folders, broken textures, Safe Mode isolation, and Deep Clear Cache procedures.
+
+## Sources and corrections
+
+- [About BeamNG Tools](https://www.beamngtools.com/about)
+- [Report a correction](https://www.beamngtools.com/contact)
+- [BeamNG.drive on Steam](https://store.steampowered.com/app/284160/)
+- [Official BeamNG Mod Repository](https://www.beamng.com/resources/)
+- [Official BeamNG Documentation](https://documentation.beamng.com/)
