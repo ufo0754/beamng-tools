@@ -62,15 +62,19 @@ export const guides = {
     sources: [
       [
         "Steam News: v0.41 Scandi Flick & Chill (Dec 15, 2026)",
-        "https://store.steampowered.com/news/app/284160/view/1851729137133221",
+        "https://store.steampowered.com/news/app/284160/view/739316257306707903",
+      ],
+      [
+        "Official BeamNG Patch Blog: v0.41",
+        "https://beamng.com/game/news/patch/beamng-drive-v0-41/",
       ],
       [
         "Steam News: v0.40 Split-Screen (Oct 19, 2026)",
-        "https://store.steampowered.com/news/app/284160/view/1846651706690205",
+        "https://store.steampowered.com/news/app/284160/view/719044892364375400",
       ],
       [
         "Steam News: v0.39 Update (Jul 29, 2026)",
-        "https://store.steampowered.com/news/app/284160/view/1839676055883019",
+        "https://store.steampowered.com/news/app/284160/view/695394018676179396",
       ],
       ["Steam Store (App 284160)", "https://store.steampowered.com/app/284160/"],
     ],

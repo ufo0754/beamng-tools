@@ -4,7 +4,7 @@
 
 ## Tools and guides
 
-- [BeamNG FPS & Safe AI Traffic Calculator](https://www.beamngtools.com/): Interactive hardware estimator calculating safe AI traffic counts (Full vs Simplified vehicles), Vulkan vs DirectX 11 recommendation, Shadow/Dynamic Reflections/Mesh presets, and CPU/RAM/VRAM bottleneck warnings per map.
+- [BeamNG FPS & Safe AI Traffic Calculator](https://www.beamngtools.com/): Interactive hardware estimator providing an estimated safe AI traffic range (Full vs Simplified vehicles), estimated starting preset for Shadows/Dynamic Reflections/Mesh, Vulkan vs DirectX 11 recommendation, and CPU/RAM/VRAM bottleneck warnings per map.
 - [BeamNG Transmission & Gear Ratio Speed Calculator](https://www.beamngtools.com/gear-ratio-calculator): Exact physics calculator computing max speed per gear in mph and km/h from tire diameter, final drive, 1st-6th gear ratios, and redline RPM, with Drift, Drag, Rally, and Highway presets.
 - [BeamNG FPS Boost & Graphics Settings Guide](https://www.beamngtools.com/fps-settings): Complete breakdown of Dynamic Reflections, Shadow Quality, Mesh Quality, Anti-Aliasing, and West Coast USA / Italy single-core draw-call bottleneck fixes.
 - [Vulkan vs DirectX 11 Guide](https://www.beamngtools.com/vulkan-vs-dx11): When to run the Vulkan renderer vs DirectX 11, GPU VRAM requirements, stuttering fixes, and Safe Mode diagnostics.

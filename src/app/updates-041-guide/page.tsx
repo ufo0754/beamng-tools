@@ -18,7 +18,7 @@ const VERSION_ROWS = [
       "Snowy Washington map North Cascades, modular off-roader Hirochi Starlander, 80-ton WL-40 loader with telescoping mast, Mobile Car Crusher.",
     perfFocus:
       "Dense evergreen foliage, snow spray particles, and heavy multi-part machinery raise GPU fill-rate and JBeam CPU physics load.",
-    url: "https://store.steampowered.com/news/app/284160/view/1851729137133221",
+    url: "https://store.steampowered.com/news/app/284160/view/739316257306707903",
   },
   {
     version: "v0.40",
@@ -28,7 +28,7 @@ const VERSION_ROWS = [
       "Native local Split-Screen multiplayer allowing two players to drive simultaneously on one PC with independent viewports.",
     perfFocus:
       "Dual viewports effectively double scene render draw calls and add a second full soft-body vehicle on the CPU.",
-    url: "https://store.steampowered.com/news/app/284160/view/1846651706690205",
+    url: "https://store.steampowered.com/news/app/284160/view/719044892364375400",
   },
   {
     version: "v0.39",
@@ -38,7 +38,7 @@ const VERSION_ROWS = [
       "Volumetric clouds & sky visuals overhaul, Direct3D 12 / advanced rendering progress, slipstreaming aerodynamics, Cherrier Sports Coupe, container twist-lock Career QoL.",
     perfFocus:
       "Volumetric sky lighting adds modest GPU shader load; D3D12 / modern API work continues improving CPU-bound draw-call scaling.",
-    url: "https://store.steampowered.com/news/app/284160/view/1839676055883019",
+    url: "https://store.steampowered.com/news/app/284160/view/695394018676179396",
   },
 ];
 
@@ -140,15 +140,26 @@ export default function Updates041GuidePage() {
           <h2 className="text-lg font-semibold" style={{ color: "var(--ap-text)" }}>
             Version 0.41 — Scandi Flick &amp; Chill (Dec 15, 2026)
           </h2>
-          <a
-            href="https://store.steampowered.com/news/app/284160/view/1851729137133221"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium underline underline-offset-2"
-            style={{ color: "var(--ap-cyan)" }}
-          >
-            Official Steam Announcement &rarr;
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="https://store.steampowered.com/news/app/284160/view/739316257306707903"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium underline underline-offset-2"
+              style={{ color: "var(--ap-cyan)" }}
+            >
+              Official Steam Announcement &rarr;
+            </a>
+            <a
+              href="https://beamng.com/game/news/patch/beamng-drive-v0-41/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium underline underline-offset-2"
+              style={{ color: "var(--ap-cyan)" }}
+            >
+              Official BeamNG Patch Blog &rarr;
+            </a>
+          </div>
         </div>
         <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
           Released on December 15, 2026, update 0.41 brings winter driving physics and heavy-duty industrial sandbox
@@ -215,7 +226,7 @@ export default function Updates041GuidePage() {
             Version 0.40 — Native Split-Screen (Oct 19, 2026)
           </h2>
           <a
-            href="https://store.steampowered.com/news/app/284160/view/1846651706690205"
+            href="https://store.steampowered.com/news/app/284160/view/719044892364375400"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs font-medium underline underline-offset-2"
@@ -264,7 +275,7 @@ export default function Updates041GuidePage() {
             Version 0.39 — Volumetric Clouds, D3D12 Progress &amp; Aero (Jul 29, 2026)
           </h2>
           <a
-            href="https://store.steampowered.com/news/app/284160/view/1839676055883019"
+            href="https://store.steampowered.com/news/app/284160/view/695394018676179396"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs font-medium underline underline-offset-2"

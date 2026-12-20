@@ -155,7 +155,7 @@ export default function FpsSettingsPage() {
             <Link href="/" className="underline underline-offset-2" style={{ color: "var(--ap-cyan)" }}>
               FPS &amp; Safe AI Traffic Calculator
             </Link>{" "}
-            to find your exact car cap, and consider installing{" "}
+            to find your estimated safe AI traffic range, and consider installing{" "}
             <Link href="/career-mods" className="underline underline-offset-2" style={{ color: "var(--ap-cyan)" }}>
               Zeit&apos;s Graphics Settings Utils
             </Link>{" "}

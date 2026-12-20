@@ -127,7 +127,7 @@ export function FpsTrafficCalculator() {
             Interactive FPS &amp; Safe AI Traffic Calculator
           </h2>
           <p className="text-xs sm:text-sm" style={{ color: "var(--ap-muted)" }}>
-            Match your PC specs and map to get exact safe AI vehicle limits, renderer choice, and bottleneck fixes.
+            Match your PC specs and map to get an estimated safe AI traffic range, estimated starting preset, renderer choice, and bottleneck fixes.
           </p>
         </div>
         <span
@@ -291,7 +291,7 @@ export function FpsTrafficCalculator() {
           style={{ backgroundColor: "var(--ap-recessed)", borderColor: "var(--ap-accent)" }}
         >
           <div className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
-            Safe AI Traffic
+            Estimated Safe AI Traffic
           </div>
           <div className="mt-1 text-3xl font-bold" style={{ color: "var(--ap-accent)" }}>
             {result.safeAiCars} Cars
@@ -336,7 +336,7 @@ export function FpsTrafficCalculator() {
           style={{ backgroundColor: "var(--ap-recessed)", borderColor: "var(--ap-border)" }}
         >
           <div className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
-            Key Graphics Targets
+            Estimated Starting Preset
           </div>
           <ul className="mt-1 space-y-1 text-xs" style={{ color: "var(--ap-text)" }}>
             <li>
@@ -380,6 +380,11 @@ export function FpsTrafficCalculator() {
           </div>
         </div>
       )}
+
+      <p className="mt-4 text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+        Note: These outputs are an estimated starting preset rather than a fixed guarantee—real-world FPS varies by map,
+        vehicle mod complexity, and background CPU load.
+      </p>
     </section>
   );
 }

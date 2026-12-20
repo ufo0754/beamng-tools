@@ -122,8 +122,8 @@ export default function HomePage() {
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--ap-muted)" }}>
           Dial in smooth frame rates on West Coast USA and Italy without guessing. Enter your physical CPU cores, RAM,
-          and GPU VRAM below to calculate your safe AI traffic limit, optimal renderer (Vulkan vs DirectX 11), and key
-          bottleneck settings.
+          and GPU VRAM below to estimate your safe AI traffic range, starting graphics preset, renderer (Vulkan vs
+          DirectX 11), and key bottleneck settings.
         </p>
       </header>
 
