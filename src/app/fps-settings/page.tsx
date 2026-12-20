@@ -164,6 +164,28 @@ export default function FpsSettingsPage() {
         </div>
       </section>
 
+      <section
+        className="space-y-3 rounded-2xl border p-5"
+        style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+        aria-label="v0.41 North Cascades and v0.40 Split-Screen Performance Tips"
+      >
+        <h2 className="text-base font-semibold" style={{ color: "var(--ap-text)" }}>
+          North Cascades (v0.41) &amp; Split-Screen (v0.40) FPS Tips
+        </h2>
+        <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
+          On the snowy <strong>North Cascades (v0.41)</strong> map, dense alpine pine foliage and snow spray particles
+          increase both draw calls and GPU fill-rate—keep <strong>Shadow Quality</strong> at <em>Partial</em>,{" "}
+          <strong>Mesh Quality</strong> at <em>Normal</em>, and cap <strong>Dynamic Reflections</strong> update rate to
+          1–2. When playing native <strong>Split-Screen (v0.40)</strong>, dual camera viewports roughly double render
+          load: turn off Dynamic Reflections and Detailed Mirrors, drop Shadows to Partial/Lowest, and cut AI traffic by
+          at least half. Read the full breakdown in our{" "}
+          <Link href="/updates-041-guide" className="underline underline-offset-2" style={{ color: "var(--ap-cyan)" }}>
+            v0.41, v0.40 &amp; v0.39 Updates Guide
+          </Link>
+          .
+        </p>
+      </section>
+
       <GuideContext path="/fps-settings" />
       <GuideFaq items={FPS_FAQS} />
     </div>

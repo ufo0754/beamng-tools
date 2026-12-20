@@ -55,4 +55,24 @@ export const guides = {
       "Most BeamNG.drive crashes, no-texture orange surfaces, and infinite loading screens trace back to outdated mods or stale user-folder shaders. Always isolate issues in Safe Mode first, then run Deep Clear Cache from the BeamNG Support Tools launcher.",
     sources: OFFICIAL_SOURCES,
   },
+  "/updates-041-guide": {
+    label: "v0.41, v0.40 & v0.39 Updates Guide",
+    answer:
+      "BeamNG.drive late-2026 releases introduced v0.41 'Scandi Flick & Chill' (North Cascades snow map, Hirochi Starlander, 80-ton WL-40 loader, Mobile Car Crusher), v0.40 native Split-Screen multiplayer, and v0.39 volumetric clouds, Direct3D 12 rendering progress, slipstreaming aerodynamics, Cherrier Sports Coupe, and Career container twist-locks.",
+    sources: [
+      [
+        "Steam News: v0.41 Scandi Flick & Chill (Dec 15, 2026)",
+        "https://store.steampowered.com/news/app/284160/view/1851729137133221",
+      ],
+      [
+        "Steam News: v0.40 Split-Screen (Oct 19, 2026)",
+        "https://store.steampowered.com/news/app/284160/view/1846651706690205",
+      ],
+      [
+        "Steam News: v0.39 Update (Jul 29, 2026)",
+        "https://store.steampowered.com/news/app/284160/view/1839676055883019",
+      ],
+      ["Steam Store (App 284160)", "https://store.steampowered.com/app/284160/"],
+    ],
+  },
 } as const;

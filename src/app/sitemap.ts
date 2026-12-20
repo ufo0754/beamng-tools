@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/best-vehicles`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/ffb-wheel-settings`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/crash-cache-fix`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.85 },
+    { url: `${base}/updates-041-guide`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/about`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/privacy`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.3 },
     { url: `${base}/terms`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.3 },

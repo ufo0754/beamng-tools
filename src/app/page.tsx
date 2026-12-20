@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Car, Cpu, Gauge, Layers, ShieldAlert, Sliders, Wrench } from "lucide-react";
+import { ArrowRight, Car, Cpu, Gauge, Layers, ShieldAlert, Sliders, Sparkles, Wrench } from "lucide-react";
 import { FpsTrafficCalculator } from "@/components/FpsTrafficCalculator";
 import { GuideContext } from "@/components/GuideContext";
 import { GuideFaq, type FaqItem } from "@/components/GuideFaq";
@@ -66,6 +66,12 @@ const QUICK_HUB = [
     title: "Crash & Cache Fix",
     desc: "Resolve orange no-texture bugs, Deep Clear Cache, and corrupt user folders.",
     icon: ShieldAlert,
+  },
+  {
+    href: "/updates-041-guide",
+    title: "v0.41, v0.40 & v0.39 Updates",
+    desc: "North Cascades, Hirochi Starlander, WL-40, Split-Screen FPS tips & v0.39 clouds.",
+    icon: Sparkles,
   },
 ];
 

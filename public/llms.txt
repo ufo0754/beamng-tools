@@ -12,6 +12,7 @@
 - [Best Lore-Friendly & Vanilla-Quality Car Mods](https://www.beamngtools.com/best-vehicles): Deep dive into top vanilla-quality vehicle packs including Gavril Vertex NA2, Procyon Centauri, Hirochi CCF, and KLJP Expansion Pack.
 - [Steering Wheel Force Feedback (FFB) Settings Guide](https://www.beamngtools.com/ffb-wheel-settings): Verified Force Feedback tuning presets for Logitech G29/G923, Thrustmaster T300, Moza R5/R9, and Fanatec CSL DD with clipping and smoothing advice.
 - [Crash, Deep Clear Cache & Mod Conflict Fix Guide](https://www.beamngtools.com/crash-cache-fix): Step-by-step recovery for BeamNG.drive crashes, corrupt user folders, broken textures, Safe Mode isolation, and Deep Clear Cache procedures.
+- [BeamNG.drive v0.41, v0.40 & v0.39 Updates Guide](https://www.beamngtools.com/updates-041-guide): Verified late-2026 update breakdown covering v0.41 Scandi Flick & Chill (North Cascades snow map, Hirochi Starlander, WL-40 loader, Mobile Car Crusher), v0.40 native Split-Screen performance tuning, and v0.39 volumetric clouds, Direct3D 12 progress, slipstreaming aerodynamics, Cherrier Sports Coupe, and Career container twist-locks.
 
 ## Sources and corrections
 
