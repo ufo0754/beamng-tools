@@ -15,11 +15,7 @@ export const SITE_CONFIG = {
   steamAppId: "284160",
   indexNowKey: "e2b7d4c91f5a8306d9e2c1b47a6f8503",
   sisterSites: [
-    { name: "Ready or Not DB", url: "https://www.readyornotdb.com" },
+    { name: "Assetto Corsa Tools", url: "https://www.assettocorsatools.com" },
     { name: "Dirt Town DB", url: "https://www.dirttowndb.com" },
-    { name: "Defilade DB", url: "https://www.defiladedb.com" },
-    { name: "DataCenter Tycoon DB", url: "https://www.datacentertycoondb.com" },
-    { name: "Abyssal Lapidary DB", url: "https://www.abyssallapidarydb.com" },
-    { name: "Galaxy Unwritten DB", url: "https://www.galaxyunwrittendb.com" },
   ],
 } as const;
