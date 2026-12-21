@@ -4,8 +4,8 @@ import { SITE_CONFIG } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url.replace(/\/$/, "");
   return [
-    { url: `${base}/`, lastModified: "2026-12-20", changeFrequency: "daily", priority: 1.0 },
-    { url: `${base}/gear-ratio-calculator`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/`, lastModified: "2026-12-21", changeFrequency: "daily", priority: 1.0 },
+    { url: `${base}/gear-ratio-calculator`, lastModified: "2026-12-21", changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/fps-settings`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/vulkan-vs-dx11`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/career-mods`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.95 },

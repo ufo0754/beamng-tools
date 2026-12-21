@@ -3,13 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, Cpu, Gauge, Layers, Monitor, Zap } from "lucide-react";
-import {
-  CPU_OPTIONS,
-  GPU_VRAM_OPTIONS,
-  MAP_PROFILES,
-  RAM_OPTIONS,
-  type RamOption,
-} from "@/data/beamng-data";
+import { CPU_OPTIONS, GPU_VRAM_OPTIONS, MAP_PROFILES, RAM_OPTIONS, type RamOption } from "@/data/beamng-data";
 
 export function FpsTrafficCalculator() {
   const [cpuId, setCpuId] = useState<string>("6c");
@@ -76,26 +70,26 @@ export function FpsTrafficCalculator() {
     const warnings: string[] = [];
     if (ramGb <= 8) {
       warnings.push(
-        "Severe RAM bottleneck: 8GB RAM triggers heavy Windows pagefile stutters on West Coast USA and Italy. Close all browser tabs and avoid full AI traffic."
+        "Severe RAM bottleneck: 8GB RAM triggers heavy Windows pagefile stutters on West Coast USA and Italy. Close all browser tabs and avoid full AI traffic.",
       );
     } else if (ramGb === 16 && cpu.cores >= 8) {
       warnings.push(
-        `RAM-capped traffic: Your ${cpu.cores}-core CPU can simulate more vehicles, but 16GB RAM caps safe traffic around 6–8 cars before swap stutter begins.`
+        `RAM-capped traffic: Your ${cpu.cores}-core CPU can simulate more vehicles, but 16GB RAM caps safe traffic around 6–8 cars before swap stutter begins.`,
       );
     }
     if (map.cpuWeight === "extreme") {
       warnings.push(
-        `${map.name} is single-core draw-call limited: dropping Shadow Quality and Dynamic Reflections Update Rate gains more FPS than lowering resolution.`
+        `${map.name} is single-core draw-call limited: dropping Shadow Quality and Dynamic Reflections Update Rate gains more FPS than lowering resolution.`,
       );
     }
     if (trafficType === "full" && cpu.cores <= 6) {
       warnings.push(
-        "Full-physics AI traffic uses ~1 physical core per car. Enable 'Use simplified vehicles for traffic' in Gameplay settings to nearly double your safe traffic count."
+        "Full-physics AI traffic uses ~1 physical core per car. Enable 'Use simplified vehicles for traffic' in Gameplay settings to nearly double your safe traffic count.",
       );
     }
     if (gpu.vramGb <= 6 && map.vramWeight === "high") {
       warnings.push(
-        "VRAM ceiling warning: Keep Texture Quality at Normal and Dynamic Reflections Off to avoid sudden 15 FPS drops when textures spill into system RAM."
+        "VRAM ceiling warning: Keep Texture Quality at Normal and Dynamic Reflections Off to avoid sudden 15 FPS drops when textures spill into system RAM.",
       );
     }
 
@@ -104,6 +98,8 @@ export function FpsTrafficCalculator() {
       gpu,
       map,
       safeAiCars,
+      cpuLimit,
+      ramCap,
       parkedCars,
       renderer,
       rendererReason,
@@ -111,7 +107,12 @@ export function FpsTrafficCalculator() {
       dynamicReflections,
       meshQuality,
       warnings,
-      limitingFactor: ramCap < cpuLimit ? "System RAM" : map.cpuWeight === "extreme" ? "Single-Core CPU & Draw Calls" : "CPU Physics Threads",
+      limitingFactor:
+        ramCap < cpuLimit
+          ? "System RAM"
+          : map.cpuWeight === "extreme"
+            ? "Single-Core CPU & Draw Calls"
+            : "CPU Physics Threads",
     };
   }, [cpuId, ramGb, gpuId, mapId, trafficType]);
 
@@ -121,13 +122,54 @@ export function FpsTrafficCalculator() {
       className="rounded-2xl border p-4 sm:p-6"
       style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
     >
+      <div className="readout" aria-live="polite">
+        <div>
+          AI estimate<b>{result.safeAiCars} cars</b>
+        </div>
+        <div>
+          Parked<b>+{result.parkedCars} max</b>
+        </div>
+        <div>
+          Limit
+          <b>
+            {result.ramCap === result.cpuLimit ? "Both" : result.ramCap < result.cpuLimit ? "RAM" : "CPU"}
+          </b>
+        </div>
+      </div>
+      <details className="bench">
+        <summary>How the traffic limit works</summary>
+        {(
+          [
+            ["CPU", result.cpuLimit],
+            ["RAM", result.ramCap],
+          ] as const
+        ).map(([label, value]) => (
+          <div key={label}>
+            {label} · {value} AI cars{" "}
+            <meter
+              style={{ width: "100%" }}
+              min={0}
+              max={Math.max(result.cpuLimit, result.ramCap)}
+              value={value}
+            />
+          </div>
+        ))}
+        <p>
+          Start at the lower cap and try one fewer car if frame times spike. GPU settings affect rendering
+          separately. These are estimates, not measured FPS.
+        </p>
+        <a className="underline" href="/gear-ratio-calculator">
+          Compare gear ratios and shift points →
+        </a>
+      </details>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold sm:text-xl" style={{ color: "var(--ap-text)" }}>
             Interactive FPS &amp; Safe AI Traffic Calculator
           </h2>
           <p className="text-xs sm:text-sm" style={{ color: "var(--ap-muted)" }}>
-            Match your PC specs and map to get an estimated safe AI traffic range, estimated starting preset, renderer choice, and bottleneck fixes.
+            Match your PC specs and map to get an estimated safe AI traffic range, estimated starting preset,
+            renderer choice, and bottleneck fixes.
           </p>
         </div>
         <span
@@ -138,15 +180,18 @@ export function FpsTrafficCalculator() {
             backgroundColor: "var(--ap-recessed)",
           }}
         >
-          <Zap className="h-3.5 w-3.5" />
-          1 Core ≈ 1 Full Car
+          <Zap className="h-3.5 w-3.5" />1 Core ≈ 1 Full Car
         </span>
       </div>
 
       {/* Controls Grid */}
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-1.5">
-          <label htmlFor="bng-cpu" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+          <label
+            htmlFor="bng-cpu"
+            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide"
+            style={{ color: "var(--ap-muted)" }}
+          >
             <Cpu className="h-3.5 w-3.5" style={{ color: "var(--ap-accent)" }} />
             CPU Physical Cores
           </label>
@@ -170,7 +215,11 @@ export function FpsTrafficCalculator() {
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="bng-gpu" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+          <label
+            htmlFor="bng-gpu"
+            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide"
+            style={{ color: "var(--ap-muted)" }}
+          >
             <Monitor className="h-3.5 w-3.5" style={{ color: "var(--ap-cyan)" }} />
             GPU VRAM Tier
           </label>
@@ -194,7 +243,10 @@ export function FpsTrafficCalculator() {
         </div>
 
         <div className="space-y-1.5">
-          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+          <span
+            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide"
+            style={{ color: "var(--ap-muted)" }}
+          >
             <Layers className="h-3.5 w-3.5" style={{ color: "var(--ap-accent)" }} />
             System RAM
           </span>
@@ -221,7 +273,11 @@ export function FpsTrafficCalculator() {
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="bng-map" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+          <label
+            htmlFor="bng-map"
+            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide"
+            style={{ color: "var(--ap-muted)" }}
+          >
             <Gauge className="h-3.5 w-3.5" style={{ color: "var(--ap-cyan)" }} />
             Target Map
           </label>
@@ -247,7 +303,10 @@ export function FpsTrafficCalculator() {
 
       {/* Traffic Type Segmented Toggle */}
       <div className="mt-4 space-y-1.5">
-        <span className="block text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+        <span
+          className="block text-xs font-semibold uppercase tracking-wide"
+          style={{ color: "var(--ap-muted)" }}
+        >
           AI Traffic Vehicle Mode (Settings → Gameplay)
         </span>
         <div className="flex flex-wrap gap-2">
@@ -361,20 +420,34 @@ export function FpsTrafficCalculator() {
             borderColor: "var(--ap-accent)",
           }}
         >
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ap-accent)" }}>
+          <div
+            className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide"
+            style={{ color: "var(--ap-accent)" }}
+          >
             <AlertTriangle className="h-4 w-4 shrink-0" />
             Bottleneck &amp; Stability Advisory
           </div>
-          <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-text)" }}>
+          <ul
+            className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed sm:text-sm"
+            style={{ color: "var(--ap-text)" }}
+          >
             {result.warnings.map((w) => (
               <li key={w}>{w}</li>
             ))}
           </ul>
           <div className="flex flex-wrap gap-3 pt-1 text-xs">
-            <Link href="/fps-settings" className="font-semibold underline underline-offset-2" style={{ color: "var(--ap-cyan)" }}>
+            <Link
+              href="/fps-settings"
+              className="font-semibold underline underline-offset-2"
+              style={{ color: "var(--ap-cyan)" }}
+            >
               Full Graphics Settings Guide →
             </Link>
-            <Link href="/vulkan-vs-dx11" className="font-semibold underline underline-offset-2" style={{ color: "var(--ap-cyan)" }}>
+            <Link
+              href="/vulkan-vs-dx11"
+              className="font-semibold underline underline-offset-2"
+              style={{ color: "var(--ap-cyan)" }}
+            >
               Vulkan vs DX11 Troubleshooting →
             </Link>
           </div>
@@ -382,8 +455,8 @@ export function FpsTrafficCalculator() {
       )}
 
       <p className="mt-4 text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
-        Note: These outputs are an estimated starting preset rather than a fixed guarantee—real-world FPS varies by map,
-        vehicle mod complexity, and background CPU load.
+        Note: These outputs are an estimated starting preset rather than a fixed guarantee—real-world FPS
+        varies by map, vehicle mod complexity, and background CPU load.
       </p>
     </section>
   );

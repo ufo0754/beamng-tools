@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { RotateCcw, Sliders } from "lucide-react";
 import { GEAR_PRESETS } from "@/data/beamng-data";
 
@@ -17,6 +17,8 @@ export function GearRatioCalculator() {
   const applyPreset = (presetId: string) => {
     const preset = GEAR_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
+    setShift(0);
+    setBand(3500);
     setActivePreset(preset.id);
     setTireDiameterIn(preset.tireDiameterIn);
     setFinalDrive(preset.finalDrive);
@@ -66,19 +68,232 @@ export function GearRatioCalculator() {
   const topGear = rows[rows.length - 1];
   const tireCircumferenceM = Math.max(10, tireDiameterIn || 25) * INCH_TO_METERS * Math.PI;
 
+  const [mph, setMph] = useState(false);
+  const [shift, setShift] = useState(0);
+  const [band, setBand] = useState(3500);
+  const [share, setShare] = useState("");
+  const limit = Math.max(2000, Math.min(14000, redlineRpm || 7000));
+  const rpm = Math.min(shift || limit, limit);
+  const setup = [
+    Math.max(10, Math.min(50, tireDiameterIn || 25)),
+    Math.max(1.5, Math.min(8, finalDrive || 3.5)),
+    limit,
+    ...rows.map((r) => r.ratio),
+    rpm,
+    band,
+  ];
+  const current = { setup, rows, rpm, limit };
+  const [saved, setSaved] = useState<typeof current | null>(null);
+  const [ready, setReady] = useState(false);
+  function restore(v: number[]) {
+    setTireDiameterIn(v[0]);
+    setFinalDrive(v[1]);
+    setRedlineRpm(v[2]);
+    setGears(v.slice(3, 9));
+    setShift(v[9] === v[2] ? 0 : v[9]);
+    setBand(v[10]);
+    setActivePreset("custom");
+  }
+  useEffect(() => {
+    function parse(str: string | null) {
+      const v = str?.split(",").map(Number);
+      const ranges = [
+        [10, 50],
+        [1.5, 8],
+        [2000, 14000],
+        ...Array(6).fill([0.3, 8]),
+        [1000, 14000],
+        [0, 14000],
+      ];
+      return v?.length === 11 && v.every((x, i) => x >= ranges[i][0] && x <= ranges[i][1]) ? v : null;
+    }
+    const q = new URLSearchParams(location.search);
+    try {
+      const v = parse(q.get("setup")) || parse(localStorage.getItem("bng_gears_v1"));
+      if (v) restore(v);
+    } catch {
+      /* Session only */
+    }
+    setMph(q.get("unit") === "mph");
+    setReady(true);
+  }, []);
+  const data = setup.join(",");
+  useEffect(() => {
+    if (ready)
+      try {
+        localStorage.setItem("bng_gears_v1", data);
+      } catch {}
+  }, [ready, data]);
+  const url = "?setup=" + data + "&unit=" + (mph ? "mph" : "kmh") + "#shift";
+  const unit = mph ? "mph" : "km/h";
+  const speed = (r: typeof topGear) => (mph ? r.speedMph : r.speedKmh);
+  const valid = (v: typeof current) => v.rows.every((r) => !r.dropRpm || r.dropRpm < v.limit);
+  const maxSpeed =
+    Math.ceil(Math.max(...[current, saved].flatMap((v) => (v ? v.rows.map(speed) : []))) / 10) * 10;
+  const maxRpm = Math.max(limit, saved?.limit || 0);
+  const X = (s: number) => 64 + (510 * s) / maxSpeed;
+  const Y = (r: number) => 224 - (194 * r) / maxRpm;
+  function path(v: typeof current) {
+    return (
+      "M64 224 " +
+      v.rows
+        .map((r, i) => {
+          const last = i === v.rows.length - 1;
+          const x = X(speed(r) * (last ? 1 : v.rpm / v.limit));
+          return (
+            "L" +
+            x +
+            " " +
+            Y(last ? v.limit : v.rpm) +
+            (r.dropRpm ? " V" + Y((r.dropRpm * v.rpm) / v.limit) : "")
+          );
+        })
+        .join(" ")
+    );
+  }
+
   return (
     <section
       aria-label="BeamNG Gear Ratio Speed Calculator"
       className="rounded-2xl border p-4 sm:p-6"
       style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
     >
+      <div id="shift" className="readout">
+        <div>
+          Top gear
+          <b>
+            {speed(topGear).toFixed(1)} {unit}
+          </b>
+        </div>
+        <div>
+          Shift RPM<b>{rpm}</b>
+        </div>
+        <div>
+          Below band
+          <b>
+            {valid(current)
+              ? rows.filter((r) => r.dropRpm && (r.dropRpm * rpm) / limit < band).length
+              : "Check ratios"}
+          </b>
+        </div>
+      </div>
+      <div className="bench">
+        <b>Shift trace · RPM vs {unit}</b>
+        <button className="float-right" onClick={() => setMph(!mph)}>
+          {mph ? "km/h" : "mph"}
+        </button>
+        {valid(current) ? (
+          <svg
+            viewBox="0 0 610 268"
+            role="img"
+            aria-label="RPM by speed through six gears"
+            className="w-full clear-both"
+            style={{ background: "#141a23", borderRadius: 10, color: "#d6e1ee" }}
+          >
+            <rect
+              x="64"
+              y={Y(limit)}
+              width="510"
+              height={Math.max(0, Y(band) - Y(limit))}
+              fill="#24978c"
+              opacity=".23"
+            />
+            {[0, 0.25, 0.5, 0.75, 1].map((f) => (
+              <g key={f} fontSize="19" fill="currentColor">
+                <path
+                  d={"M64 " + Y(maxRpm * f) + "h510 M" + X(maxSpeed * f) + " 30v194"}
+                  stroke="currentColor"
+                  opacity=".15"
+                />
+                <text x="59" y={Y(maxRpm * f) + 6} textAnchor="end">
+                  {Math.round(f * maxRpm)}
+                </text>
+                <text x={X(maxSpeed * f)} y="250" textAnchor="middle">
+                  {Math.round(maxSpeed * f)}
+                </text>
+              </g>
+            ))}
+            {saved && (
+              <path d={path(saved)} fill="none" stroke="#cceeff" strokeDasharray="6 4" strokeWidth="3" />
+            )}
+            <path d={path(current)} fill="none" stroke="#ff963d" strokeWidth="4" />
+          </svg>
+        ) : (
+          <p>Use descending ratios for consecutive gears to draw the trace.</p>
+        )}
+        <div className="pairs">
+          <label>
+            Shift RPM · {rpm}
+            <input
+              type="range"
+              min={1000}
+              max={limit}
+              step={50}
+              value={rpm}
+              onChange={(e) => setShift(+e.target.value)}
+            />
+          </label>
+          <label>
+            Band floor · {band}
+            <input
+              type="range"
+              min={0}
+              max={Math.max(limit, band)}
+              step={50}
+              value={band}
+              onChange={(e) => setBand(+e.target.value)}
+            />
+          </label>
+        </div>
+        <p>
+          Orange B · {saved ? "dashed A · " : ""}shaded power band to redline. Theoretical speeds, ignoring
+          slip and drag. The table below always shifts at redline. The last setup is stored on this device
+          when available.
+        </p>
+        {band > rpm && <p>Shift RPM is below the selected power band.</p>}
+        {valid(current) && (
+          <p>
+            After shift ·{" "}
+            {rows
+              .slice(0, -1)
+              .map((r) => "G" + (r.gearNumber + 1) + " " + Math.round(((r.dropRpm || 0) * rpm) / limit))
+              .join(" / ")}{" "}
+            RPM
+          </p>
+        )}
+        <button disabled={!valid(current)} onClick={() => setSaved(current)}>
+          Save as A
+        </button>
+        {saved && <button onClick={() => restore(saved.setup)}>Restore A</button>}
+        <button
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(location.origin + location.pathname + url);
+              setShare(url);
+            } catch {
+              setShare("manual");
+            }
+          }}
+        >
+          {share === url ? "Link copied" : "Copy setup link"}
+        </button>
+        {share === "manual" && (
+          <input
+            aria-label="Setup link"
+            readOnly
+            value={location.origin + location.pathname + url}
+            onFocus={(e) => e.target.select()}
+          />
+        )}
+      </div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold sm:text-xl" style={{ color: "var(--ap-text)" }}>
             Transmission &amp; Gear Ratio Calculator
           </h2>
           <p className="text-xs sm:text-sm" style={{ color: "var(--ap-muted)" }}>
-            Pick a BeamNG tuning preset or dial in your exact Tuning menu ratios to preview redline speed per gear.
+            Pick a BeamNG tuning preset or dial in your exact Tuning menu ratios to preview redline speed per
+            gear.
           </p>
         </div>
         <button
@@ -228,7 +443,10 @@ export function GearRatioCalculator() {
 
       {/* 1st - 6th Gear Ratio Inputs */}
       <div className="mt-4">
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ap-muted)" }}>
+        <div
+          className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide"
+          style={{ color: "var(--ap-muted)" }}
+        >
           <Sliders className="h-3.5 w-3.5" style={{ color: "var(--ap-accent)" }} />
           Individual Gear Ratios (1st – 6th)
         </div>
@@ -239,7 +457,11 @@ export function GearRatioCalculator() {
               className="rounded-xl border p-2.5"
               style={{ backgroundColor: "var(--ap-recessed)", borderColor: "var(--ap-border)" }}
             >
-              <label htmlFor={`gear-${i + 1}`} className="block text-[11px] font-semibold" style={{ color: "var(--ap-muted)" }}>
+              <label
+                htmlFor={`gear-${i + 1}`}
+                className="block text-[11px] font-semibold"
+                style={{ color: "var(--ap-muted)" }}
+              >
                 Gear {i + 1}
               </label>
               <input

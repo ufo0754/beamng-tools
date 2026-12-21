@@ -98,7 +98,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
+    <div className="station mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -106,26 +106,12 @@ export default function HomePage() {
         }}
       />
 
-      <header className="space-y-3">
-        <div
-          className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold"
-          style={{
-            borderColor: "var(--ap-border)",
-            backgroundColor: "var(--ap-surface)",
-            color: "var(--ap-cyan)",
-          }}
-        >
-          BeamNG.drive Performance &amp; Tuning Companion · Steam App {SITE_CONFIG.steamAppId}
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-4xl" style={{ color: "var(--ap-text)" }}>
-          BeamNG FPS Optimizer &amp; Safe AI Traffic Calculator
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--ap-muted)" }}>
-          Dial in smooth frame rates on West Coast USA and Italy without guessing. Enter your physical CPU cores, RAM,
-          and GPU VRAM below to estimate your safe AI traffic range, starting graphics preset, renderer (Vulkan vs
-          DirectX 11), and key bottleneck settings.
-        </p>
+      <header className="mission">
+        <strong>Performance lab</strong>
+        <h1>BeamNG FPS Optimizer &amp; Safe AI Traffic Calculator</h1>
+        <p>Estimate traffic limits for your hardware and map.</p>
       </header>
+
 
       <FpsTrafficCalculator />
 
