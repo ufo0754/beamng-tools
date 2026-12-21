@@ -103,6 +103,59 @@ export default function CareerModsPage() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="career-fast-money"
+        className="space-y-4 rounded-2xl border p-4 sm:p-6"
+        style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+      >
+        <h2 id="career-fast-money" className="text-lg font-semibold" style={{ color: "var(--ap-text)" }}>
+          Career Mode Fast Money Guide (Logistics &amp; Trucking)
+        </h2>
+        <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
+          The fastest repeatable way to earn cash in BeamNG.drive Career Mode—both vanilla West Coast USA and expanded{" "}
+          <strong>RLS Career Overhaul</strong> saves—is scaling into heavy commercial trucking. Once you build initial
+          starter capital, invest in an upgraded heavy semi-truck (<strong>Gavril T-Series</strong>) paired with a large{" "}
+          <strong>flatbed</strong> or <strong>box trailer</strong> to haul maximum-capacity loads.
+        </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div
+            className="space-y-2 rounded-xl border p-4"
+            style={{ backgroundColor: "var(--ap-bg)", borderColor: "var(--ap-border)" }}
+          >
+            <h3 className="text-sm font-semibold" style={{ color: "var(--ap-text)" }}>
+              High-Value Cargo Loop
+            </h3>
+            <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
+              Chain back-to-back bulk shipments between <em>Hot Rolled Inc.</em>, the <em>Quarry</em>, and{" "}
+              <em>Marine Logistics</em>. Prioritizing full-trailer, high-value freight on this triangle minimizes empty
+              deadhead miles and unlocks top <strong>six-figure payouts</strong> per run once your logistics reputation
+              and trailer capacity scale up.
+            </p>
+          </div>
+          <div
+            className="space-y-2 rounded-xl border p-4"
+            style={{ backgroundColor: "var(--ap-bg)", borderColor: "var(--ap-border)" }}
+          >
+            <h3 className="text-sm font-semibold" style={{ color: "var(--ap-text)" }}>
+              Drag Racing &amp; Specialized Deliveries
+            </h3>
+            <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
+              Break up trucking loops with high-payout <strong>drag racing</strong> events and{" "}
+              <strong>specialized delivery contracts</strong> (fragile cargo, hazardous materials, or oversized loads)
+              for quick bonus cash without waiting for warehouse inventory resets. Use our{" "}
+              <Link
+                href="/gear-ratio-calculator"
+                className="underline underline-offset-2"
+                style={{ color: "var(--ap-cyan)" }}
+              >
+                Gear Ratio Speed Calculator
+              </Link>{" "}
+              to dial in drag gearing or highway cruising RPM on heavy haulers.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <GuideContext path="/career-mods" />
       <GuideFaq items={MODS_FAQS} />
     </div>

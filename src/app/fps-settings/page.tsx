@@ -186,6 +186,45 @@ export default function FpsSettingsPage() {
         </p>
       </section>
 
+      <section
+        className="space-y-3 rounded-2xl border p-5"
+        style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+        aria-labelledby="steam-deck-fix"
+      >
+        <h2 id="steam-deck-fix" className="text-base font-semibold" style={{ color: "var(--ap-text)" }}>
+          Steam Deck Performance &amp; Startup Freeze Fix
+        </h2>
+        <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
+          Running BeamNG.drive on Steam Deck requires a few specific tweaks to avoid long loading screens, texture
+          hitching, and startup freezes:
+        </p>
+        <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
+          <li>
+            <strong>Install on the internal SSD (not an SD card):</strong> Heavy map assets and soft-body vehicle files
+            stream constantly during map loads and vehicle spawns; moving BeamNG.drive from a microSD card to the
+            internal NVMe SSD cuts load times and prevents I/O stalls.
+          </li>
+          <li>
+            <strong>Drop graphics and physics load below Medium:</strong> Use Low or Lowest presets for{" "}
+            <strong>Shadow Quality</strong> and <strong>Mesh Quality</strong>, keep <strong>Dynamic Reflections</strong>{" "}
+            and <strong>Detailed Mirrors</strong> turned <strong>Off</strong>, and limit or disable AI traffic so the
+            Deck&apos;s APU stays within thermal and memory budgets.
+          </li>
+          <li>
+            <strong>Uncap framerate in SteamOS:</strong> Open the Quick Access (<code>...</code>) Performance menu and
+            set the SteamOS frame limit to <strong>Off / Uncapped</strong>. Capping FPS at the SteamOS compositor level
+            can cause prolonged loading screens or startup freezes in BeamNG.drive.
+          </li>
+        </ul>
+        <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
+          If the game still hangs on launch after a BeamNG update, clear stale shaders with our{" "}
+          <Link href="/crash-cache-fix" className="underline underline-offset-2" style={{ color: "var(--ap-cyan)" }}>
+            Deep Clear Cache &amp; Crash Fix
+          </Link>{" "}
+          guide.
+        </p>
+      </section>
+
       <GuideContext path="/fps-settings" />
       <GuideFaq items={FPS_FAQS} />
     </div>

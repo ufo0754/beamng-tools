@@ -1,4 +1,4 @@
-export const reviewedOn = "2026-12-20";
+export const reviewedOn = "2026-12-21";
 
 const OFFICIAL_SOURCES = [
   ["Steam Store (App 284160)", "https://store.steampowered.com/app/284160/"],
@@ -22,7 +22,7 @@ export const guides = {
   "/fps-settings": {
     label: "FPS Boost & Graphics Settings",
     answer:
-      "Dense maps like West Coast USA and Italy are heavily limited by single-core CPU shadow draw calls. Lowering Shadow Quality, reducing Dynamic Reflections update rate and resolution, and dialing Mesh Quality to Normal deliver the largest frame-rate gains without ruining vehicle visuals.",
+      "Dense maps like West Coast USA and Italy are heavily limited by single-core CPU shadow draw calls. Lowering Shadow Quality, reducing Dynamic Reflections update rate and resolution, and dialing Mesh Quality to Normal deliver the largest frame-rate gains without ruining vehicle visuals. On Steam Deck, install on the internal SSD (not an SD card), drop settings below Medium, and uncap framerate in SteamOS to prevent prolonged loading screens or startup freezes.",
     sources: OFFICIAL_SOURCES,
   },
   "/vulkan-vs-dx11": {
@@ -34,7 +34,7 @@ export const guides = {
   "/career-mods": {
     label: "Career Mode & Graphics Mod Directory",
     answer:
-      "Expand BeamNG.drive safely using community-vetted mods from the official BeamNG Repository and Forums, led by RLS Career Overhaul for economy and police progression, Agent's Simplified Traffic for FPS-friendly AI crowds, and CK Dynamic Skybox plus Zeit's Graphics Settings Utils for lighting.",
+      "Expand BeamNG.drive safely using community-vetted mods from the official BeamNG Repository and Forums, led by RLS Career Overhaul for economy and police progression, Agent's Simplified Traffic for FPS-friendly AI crowds, and CK Dynamic Skybox plus Zeit's Graphics Settings Utils for lighting. Includes a Career Mode fast money guide covering upgraded T-Series trucking loops between Hot Rolled Inc., the Quarry, and Marine Logistics alongside drag racing and specialized deliveries.",
     sources: OFFICIAL_SOURCES,
   },
   "/best-vehicles": {
