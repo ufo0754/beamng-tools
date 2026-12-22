@@ -163,10 +163,39 @@ export default function Updates041GuidePage() {
         </div>
         <p className="text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
           Released on December 15, 2026, update 0.41 brings winter driving physics and heavy-duty industrial sandbox
-          play to BeamNG.drive. Key additions include the snowy Washington map <strong>North Cascades</strong>, the
-          modular off-roader <strong>Hirochi Starlander</strong>, the 80-ton <strong>WL-40</strong> wheel loader with a
-          telescoping mast, and the <strong>Mobile Car Crusher</strong>.
+          play to BeamNG.drive. Key additions include the snowy Washington map <strong>North Cascades</strong> (4 km × 4 km WIP,
+          rising from a temperate river valley through icy switchbacks and logging camps to Mt Miller&apos;s snowy summit), the
+          modular off-roader <strong>Hirochi Starlander</strong> (turbodiesel V8), the 80-ton <strong>WL-40</strong> wheel loader with a
+          telescoping mast (plus coil &amp; shipping-container handlers), and the <strong>Mobile Car Crusher Trailer</strong> (Belasco diesel / Randolph suspension).
         </p>
+        <div className="overflow-x-auto rounded-xl border" style={{ borderColor: "var(--ap-border)" }}>
+          <table className="w-full min-w-[480px] border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b" style={{ borderColor: "var(--ap-border)", color: "var(--ap-muted)" }}>
+                <th className="px-3 py-2 font-semibold">v0.41 Addition</th>
+                <th className="px-3 py-2 font-semibold">Details / Missions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b" style={{ borderColor: "var(--ap-border)" }}>
+                <td className="px-3 py-2 font-semibold" style={{ color: "var(--ap-text)" }}>North Cascades (4×4 km WIP)</td>
+                <td className="px-3 py-2" style={{ color: "var(--ap-muted)" }}>4 winter surface types: hard-packed snow, soft fluffy snow, slush, and black ice.</td>
+              </tr>
+              <tr className="border-b" style={{ borderColor: "var(--ap-border)" }}>
+                <td className="px-3 py-2 font-semibold" style={{ color: "var(--ap-text)" }}>6 Official North Cascades Missions</td>
+                <td className="px-3 py-2" style={{ color: "var(--ap-muted)" }}>Time trials (<em>Riverbed Sprint</em>, <em>Alpine Hillclimb</em>, <em>Lumberjack Loop</em>), rally stage (<em>SS Sawmill West</em>), and deliveries (<em>Snowbound Delivery</em>, <em>Log On</em>).</td>
+              </tr>
+              <tr className="border-b" style={{ borderColor: "var(--ap-border)" }}>
+                <td className="px-3 py-2 font-semibold" style={{ color: "var(--ap-text)" }}>Hirochi Starlander &amp; WL-40</td>
+                <td className="px-3 py-2" style={{ color: "var(--ap-muted)" }}>Turbodiesel V8 all-terrain utility vehicle; WL-40 telescoping mast with coil handler &amp; shipping-container handler upfits.</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-semibold" style={{ color: "var(--ap-text)" }}>Mobile Car Crusher Trailer</td>
+                <td className="px-3 py-2" style={{ color: "var(--ap-muted)" }}>Belasco diesel-powered ramp crusher on Randolph suspension—load junkers with the WL-40 and flatten them into scrap.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1.5 rounded-xl border p-4" style={{ borderColor: "var(--ap-border)" }}>
             <h3 className="text-sm font-semibold" style={{ color: "var(--ap-text)" }}>

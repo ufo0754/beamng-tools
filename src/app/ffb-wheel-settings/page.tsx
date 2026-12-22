@@ -134,6 +134,23 @@ export default function FfbWheelSettingsPage() {
         </div>
       </section>
 
+      <section
+        className="space-y-2.5 rounded-2xl border p-5"
+        style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+      >
+        <h2 className="text-base font-semibold" style={{ color: "var(--ap-text)" }}>
+          v0.41 Wheel Presets &amp; Linux / Proton FFB Notes (Dec 2026)
+        </h2>
+        <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ap-muted)" }}>
+          <li>
+            <strong>New v0.41 Hardware Defaults:</strong> Version 0.41 (&ldquo;Scandi Flick &amp; Chill&rdquo;) added default configurations for the <strong>RevoSim Lite DD</strong> wheel base and updated default PC bindings for <strong>Moza R5 / R5S Pro</strong> bases.
+          </li>
+          <li>
+            <strong>Linux / Proton G29 FFB Loss (Community Reports):</strong> Several r/BeamNG and r/linux_gaming users reported lost or broken Force Feedback on wheels such as the Logitech G29 after updating to v0.41 under Proton. Check Steam Input is disabled, confirm wheel permissions/udev rules, test reverting Proton version, or clear the user controls cache before re-binding.
+          </li>
+        </ul>
+      </section>
+
       <GuideContext path="/ffb-wheel-settings" />
       <GuideFaq items={FFB_FAQS} />
     </div>
