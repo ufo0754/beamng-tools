@@ -1,5 +1,7 @@
 "use client";
 
+import { trackGoal } from "./AnalyticsEvents";
+
 import { useEffect, useMemo, useState } from "react";
 import { RotateCcw, Sliders } from "lucide-react";
 import { GEAR_PRESETS } from "@/data/beamng-data";
@@ -179,7 +181,7 @@ export function GearRatioCalculator() {
       </div>
       <div className="bench">
         <b>Shift trace · RPM vs {unit}</b>
-        <button className="float-right" onClick={() => setMph(!mph)}>
+        <button className="float-right" data-track="speed_unit" onClick={() => setMph(!mph)}>
           {mph ? "km/h" : "mph"}
         </button>
         {valid(current) ? (
@@ -230,7 +232,7 @@ export function GearRatioCalculator() {
               max={limit}
               step={50}
               value={rpm}
-              onChange={(e) => setShift(+e.target.value)}
+              data-track="shift_rpm" onChange={(e) => setShift(+e.target.value)}
             />
           </label>
           <label>
@@ -241,7 +243,7 @@ export function GearRatioCalculator() {
               max={Math.max(limit, band)}
               step={50}
               value={band}
-              onChange={(e) => setBand(+e.target.value)}
+              data-track="band_floor" onChange={(e) => setBand(+e.target.value)}
             />
           </label>
         </div>
@@ -261,12 +263,12 @@ export function GearRatioCalculator() {
             RPM
           </p>
         )}
-        <button disabled={!valid(current)} onClick={() => setSaved(current)}>
+        <button disabled={!valid(current)} data-track="save_gears" onClick={() => { setSaved(current); trackGoal("gear_setup_saved"); }}>
           Save as A
         </button>
-        {saved && <button onClick={() => restore(saved.setup)}>Restore A</button>}
+        {saved && <button data-track="restore_gears" onClick={() => restore(saved.setup)}>Restore A</button>}
         <button
-          onClick={async () => {
+          data-track="copy_gears" onClick={async () => {
             try {
               await navigator.clipboard.writeText(location.origin + location.pathname + url);
               setShare(url);
@@ -298,7 +300,7 @@ export function GearRatioCalculator() {
         </div>
         <button
           type="button"
-          onClick={() => applyPreset("drift")}
+          data-skip-track onClick={() => applyPreset("drift")}
           className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition hover:opacity-80"
           style={{
             backgroundColor: "var(--ap-recessed)",
@@ -319,7 +321,7 @@ export function GearRatioCalculator() {
             <button
               key={p.id}
               type="button"
-              onClick={() => applyPreset(p.id)}
+              data-track="gear_preset" onClick={() => applyPreset(p.id)}
               className="rounded-xl border px-3 py-2 text-xs font-semibold transition"
               style={{
                 backgroundColor: active ? "var(--ap-accent)" : "var(--ap-recessed)",
@@ -354,7 +356,7 @@ export function GearRatioCalculator() {
             min="15"
             max="44"
             value={tireDiameterIn}
-            onChange={(e) => {
+            data-track="tire_diameter" onChange={(e) => {
               setActivePreset("custom");
               setTireDiameterIn(parseFloat(e.target.value) || 25);
             }}
@@ -389,7 +391,7 @@ export function GearRatioCalculator() {
             min="2.0"
             max="6.5"
             value={finalDrive}
-            onChange={(e) => {
+            data-track="final_drive" onChange={(e) => {
               setActivePreset("custom");
               setFinalDrive(parseFloat(e.target.value) || 3.5);
             }}
@@ -424,7 +426,7 @@ export function GearRatioCalculator() {
             min="3000"
             max="12000"
             value={redlineRpm}
-            onChange={(e) => {
+            data-track="redline" onChange={(e) => {
               setActivePreset("custom");
               setRedlineRpm(parseInt(e.target.value, 10) || 7000);
             }}
@@ -471,7 +473,7 @@ export function GearRatioCalculator() {
                 min="0.4"
                 max="6.0"
                 value={g}
-                onChange={(e) => updateGear(i, parseFloat(e.target.value) || 1)}
+                data-track="ratio" onChange={(e) => updateGear(i, parseFloat(e.target.value) || 1)}
                 className="mt-1 w-full rounded-lg border px-2 py-1 font-mono text-sm"
                 style={{
                   backgroundColor: "var(--ap-surface)",

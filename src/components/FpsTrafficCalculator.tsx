@@ -198,7 +198,7 @@ export function FpsTrafficCalculator() {
           <select
             id="bng-cpu"
             value={cpuId}
-            onChange={(e) => setCpuId(e.target.value)}
+            data-track="cpu" onChange={(e) => setCpuId(e.target.value)}
             className="w-full rounded-xl border px-3 py-2.5 text-sm font-medium focus:outline-none"
             style={{
               backgroundColor: "var(--ap-recessed)",
@@ -226,7 +226,7 @@ export function FpsTrafficCalculator() {
           <select
             id="bng-gpu"
             value={gpuId}
-            onChange={(e) => setGpuId(e.target.value)}
+            data-track="gpu" onChange={(e) => setGpuId(e.target.value)}
             className="w-full rounded-xl border px-3 py-2.5 text-sm font-medium focus:outline-none"
             style={{
               backgroundColor: "var(--ap-recessed)",
@@ -257,7 +257,7 @@ export function FpsTrafficCalculator() {
                 <button
                   key={gb}
                   type="button"
-                  onClick={() => setRamGb(gb)}
+                  data-track="ram" onClick={() => setRamGb(gb)}
                   className="flex-1 min-w-[68px] rounded-xl border px-3 py-2 text-sm font-semibold transition"
                   style={{
                     backgroundColor: active ? "var(--ap-accent)" : "var(--ap-recessed)",
@@ -284,7 +284,7 @@ export function FpsTrafficCalculator() {
           <select
             id="bng-map"
             value={mapId}
-            onChange={(e) => setMapId(e.target.value)}
+            data-track="map" onChange={(e) => setMapId(e.target.value)}
             className="w-full rounded-xl border px-3 py-2.5 text-sm font-medium focus:outline-none"
             style={{
               backgroundColor: "var(--ap-recessed)",
@@ -312,7 +312,7 @@ export function FpsTrafficCalculator() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setTrafficType("simplified")}
+            data-track="simplified_traffic" onClick={() => setTrafficType("simplified")}
             className="flex-1 min-w-[200px] rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition"
             style={{
               backgroundColor: trafficType === "simplified" ? "var(--ap-seg-active)" : "var(--ap-recessed)",
@@ -327,7 +327,7 @@ export function FpsTrafficCalculator() {
           </button>
           <button
             type="button"
-            onClick={() => setTrafficType("full")}
+            data-track="full_traffic" onClick={() => setTrafficType("full")}
             className="flex-1 min-w-[200px] rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition"
             style={{
               backgroundColor: trafficType === "full" ? "var(--ap-seg-active)" : "var(--ap-recessed)",

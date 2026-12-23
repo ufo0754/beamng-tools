@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
     "Optimize BeamNG.drive FPS and safe AI traffic counts for your CPU and RAM, calculate exact transmission gear ratio speeds, compare Vulkan vs DX11, and browse curated Career Mode and lore-friendly mods.",
   email: "hello@beamngtools.com",
   themeKey: "bng_theme",
-  clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_ID ?? "",
+  clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_ID || "zxmg7lrx0n",
   sameAs: (process.env.NEXT_PUBLIC_SAME_AS ?? "")
     .split(",")
     .map((u) => u.trim())
